@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حوّل رسمك | بصيرة</title>
+<meta name="description" content="أدخل دالة أو أعمدة أو شكلًا أو صورة منحنى، واحصل على نسخة مسموعة وملموسة وعالية التباين.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">بصيرة <svg viewBox="0 0 21 32" aria-hidden="true"><g class="hi"><circle cx="5" cy="5" r="4"/><circle cx="5" cy="16" r="4"/></g><g class="lo"><circle cx="16" cy="5" r="4"/><circle cx="16" cy="16" r="4"/><circle cx="5" cy="27" r="4"/><circle cx="16" cy="27" r="4"/></g></svg></a>
+  <div data-display></div>
+</div></header>
+<noscript><p class="wrap" style="padding-block:2rem">هذه الأداة تحتاج JavaScript. فعّله من إعدادات المتصفح ثم أعد تحميل الصفحة.</p></noscript>
+
+<main id="main" class="wrap tool" tabindex="-1">
+  <h1 id="title">حوّل رسمك</h1>
+  <p class="studentq" id="sq" hidden></p>
+  <div class="bench teacher" id="bench">
+
+    <section id="input" class="form" aria-labelledby="hin">
+      <h2 id="hin">أدخل الرسم</h2>
+      <fieldset class="seg"><legend class="sr-only">نوع الرسم</legend>
+        <label><input type="radio" name="kind" value="f" checked><span>دالة</span></label>
+        <label><input type="radio" name="kind" value="b"><span>أعمدة</span></label>
+        <label><input type="radio" name="kind" value="s"><span>شكل</span></label>
+        <label><input type="radio" name="kind" value="i"><span>صورة</span></label>
+      </fieldset>
+      <div class="stack">
+        <label class="field"><span>ابدأ من مثال</span><select id="preset"><option value="">اختر مثالًا</option><option value="line">دالة خطية</option><option value="quad">دالة تربيعية</option><option value="bars">أعمدة: كتب قرأها الطلاب</option><option value="tri">مثلث</option><option value="review">مثال فيه أخطاء للتصحيح</option></select></label>
+
+        <div class="stack" data-kind="f" style="margin:0">
+          <label class="field"><span>المعادلة</span><input id="expr" class="math" type="text" value="y = x + 4" autocomplete="off" spellcheck="false" inputmode="text"><small>تقبل <span class="num">x^2</span> و<span class="num">sqrt(x)</span> و<span class="num">sin(x)</span> و<span class="num">abs(x)</span></small></label>
+          <div class="pair"><label class="field"><span>X من</span><input id="x0" type="number" step="any" value="-8"></label><label class="field"><span>X إلى</span><input id="x1" type="number" step="any" value="8"></label></div>
+          <div class="pair"><label class="field"><span>Y من</span><input id="y0" type="number" step="any" placeholder="تلقائي"></label><label class="field"><span>Y إلى</span><input id="y1" type="number" step="any" placeholder="تلقائي"></label></div>
+        </div>
+        <div class="stack" data-kind="b" style="margin:0" hidden>
+          <label class="field"><span>البيانات</span><textarea id="rows" rows="6">الأحد، 12
+الاثنين، 8
+الثلاثاء، 15
+الأربعاء، 10
+الخميس، 5</textarea><small>كل صف: الاسم، القيمة</small></label>
+          <label class="field"><span>الوحدة</span><input id="bunit" type="text" value="كتابًا"></label>
+        </div>
+        <div class="stack" data-kind="s" style="margin:0" hidden>
+          <div class="pair"><label class="field"><span>الشكل</span><select id="shape"><option value="tri">مثلث</option><option value="rect">مستطيل أو مربع</option><option value="circ">دائرة</option></select></label><label class="field"><span>الوحدة</span><input id="sunit" type="text" value="سم"></label></div>
+          <label class="field"><span id="nameslab">أسماء الرؤوس</span><input id="names" type="text" value="أ ب ج"><small>افصل بينها بمسافة</small></label>
+          <div class="pair" data-shape="tri"><label class="field"><span id="l1">طول أب</span><input id="ab" type="number" step="any" min="0" value="5"></label><label class="field"><span id="l2">طول بج</span><input id="bc" type="number" step="any" min="0" value="8"></label><label class="field"><span id="l3">الزاوية ب</span><input id="angB" type="number" step="any" min="0" max="180" value="60"></label></div>
+          <div class="pair" data-shape="rect" hidden><label class="field"><span>الطول</span><input id="rw" type="number" step="any" min="0" value="8"></label><label class="field"><span>العرض</span><input id="rh" type="number" step="any" min="0" value="5"></label></div>
+          <div class="pair" data-shape="circ" hidden><label class="field"><span>نصف القطر</span><input id="cr" type="number" step="any" min="0" value="3"></label></div>
+        </div>
+        <div class="stack" data-kind="i" style="margin:0" hidden>
+          <label class="field"><span>صورة المنحنى</span><input id="file" type="file" accept="image/*"><small>صورة أو لقطة شاشة لمنحنى واحد على محورين. تبقى الصورة على جهازك.</small></label>
+          <button class="btn line" type="button" id="sample">استخدم صورة مثال</button>
+          <div id="cal" class="stack" style="margin:0" hidden>
+            <p id="calstep" role="status" class="legend"></p>
+            <div class="pair"><label class="field"><span>قيمة نقطة X</span><input id="cx" type="number" step="any" value="4"></label><label class="field"><span>قيمة نقطة Y</span><input id="cy" type="number" step="any" value="4"></label></div>
+            <canvas id="cv" width="600" height="400" role="img" aria-label="صورة المنحنى للمعايرة بالنقر"></canvas>
+            <button class="btn line" type="button" id="recal">أعد المعايرة</button>
+          </div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <label class="field"><span>العنوان</span><input id="name" type="text" maxlength="80"></label>
+        <label class="field"><span>السؤال</span><textarea id="question" rows="2" maxlength="400"></textarea><small>اتركه فارغًا إن كان الرسم للشرح فقط</small></label>
+      </div>
+    </section>
+
+    <section id="stage" class="stage" aria-labelledby="hst">
+      <div class="head"><h2 id="hst">نسخة الطالب</h2><div class="tabs" role="group" aria-label="طريقة العرض"><button type="button" id="t1" aria-pressed="true">صوت وتباين</button><button type="button" id="t2" aria-pressed="false">ورقة لمسية</button></div></div>
+      <div id="live">
+        <div class="zoomer" id="zoomer"><div><div id="fig" class="figbox" role="application" tabindex="0" aria-describedby="keys"></div></div></div>
+        <p class="say" id="cap"></p>
+        <div class="ctl"><button class="btn play" id="play" type="button">اسمع الرسم</button><button class="btn on-stage" id="prev" type="button">النقطة السابقة</button><button class="btn on-stage" id="next" type="button">النقطة التالية</button><button class="btn on-stage" id="left" type="button">يسارًا</button><button class="btn on-stage" id="right" type="button">يمينًا</button></div>
+        <div class="opts">
+          <label>النطق<select id="voice"><option value="tts">صوت المتصفح</option><option value="sr">قارئ الشاشة</option><option value="off">بدون نطق</option></select></label>
+          <label>السرعة<select id="rate"><option value="0.5">بطيئة</option><option value="1" selected>عادية</option><option value="1.6">سريعة</option></select></label>
+          <label>التكبير<input id="zoom" type="range" min="1" max="4" step="0.25" value="1"></label>
+          <label>سماكة الخط<input id="stroke" type="range" min="3" max="16" step="1" value="5"></label>
+        </div>
+        <p class="hint" id="novoice" hidden>لا يوجد صوت عربي على هذا الجهاز. النص يظهر تحت الرسم ويُرسل إلى قارئ الشاشة.</p>
+        <p class="hint" id="keys">مرّر إصبعك على الرسم لتسمعه. من لوحة المفاتيح: <kbd>المسافة</kbd> للتشغيل، السهمان الأيمن والأيسر للحركة، الأعلى والأسفل بين النقاط البارزة، <kbd>Esc</kbd> للإيقاف.</p>
+      </div>
+      <div id="paperbox" hidden><div class="paper" id="paper"></div><p class="paper-note" id="papernote"></p></div>
+    </section>
+
+    <div id="output" class="form">
+      <section aria-labelledby="hf">
+        <h2 id="hf">حدّد المعطى والمطلوب</h2>
+        <div class="tablewrap" style="margin-top:1rem"><table class="facts"><thead><tr><th scope="col">العنصر</th><th scope="col">القيمة</th><th scope="col">للطالب</th></tr></thead><tbody id="facts"></tbody></table></div>
+      </section>
+      <section aria-labelledby="hd">
+        <h2 id="hd">راجع الوصف</h2>
+        <div class="stack">
+          <label class="field"><span>المهارة التي يقيسها السؤال</span><select id="skill"></select></label>
+          <label class="field"><span>الوصف الذي يسمعه الطالب</span><textarea id="desc" rows="9"></textarea></label>
+          <div><button class="btn line" type="button" id="regen">اكتب الوصف من المعطيات</button></div>
+          <div class="issues" id="issues" aria-live="polite"></div>
+        </div>
+      </section>
+      <section aria-labelledby="hp">
+        <h2 id="hp">اعتمد النسخة</h2>
+        <div class="stack">
+          <div class="pair"><label class="field"><span>الإجابة الصحيحة</span><input id="answer" type="text" dir="auto"></label><label class="field"><span>بعد إجابة الطالب</span><select id="mode"><option value="t">تدريب: أظهر التصحيح</option><option value="x">اختبار: لا تُظهره</option></select></label></div>
+          <button class="btn" type="button" id="approve">اعتمد النسخة</button>
+          <p id="why" role="status"></p>
+          <div class="published" id="pub" hidden tabindex="-1">
+            <h3>النسخة معتمدة</h3><p id="ptime"></p>
+            <label class="field"><span>رابط الطالب</span><input id="link" class="math" type="text" readonly></label>
+            <div class="ctl"><button class="btn" type="button" id="copy">انسخ الرابط</button><a class="btn line" id="open" target="_blank" rel="noopener">افتح نسخة الطالب</a><button class="btn line" type="button" id="dl">نزّل الملف اللمسي SVG</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="student" class="form" hidden aria-labelledby="hs1">
+      <h2 id="hs1">وصف الرسم</h2>
+      <p class="desc" id="sdesc" style="margin-top:.8rem"></p>
+      <div class="ctl" style="margin-top:1rem"><button class="btn line" type="button" id="readdesc">اقرأ السؤال والوصف</button><button class="btn line" type="button" id="sdl">نزّل الملف اللمسي SVG</button></div>
+      <form id="aform" class="stack answer" style="margin-top:2rem" novalidate>
+        <label class="field"><span>إجابتك</span><input id="ans" type="text" dir="auto" autocomplete="off"></label>
+        <div><button class="btn">أرسل الإجابة</button></div>
+        <p id="ares" role="status" class="legend"></p>
+        <div id="resbox" hidden class="stack" style="margin:0"><label class="field"><span>النتيجة للمعلم</span><textarea id="restext" rows="5" readonly></textarea></label><div><button class="btn line" type="button" id="rescopy">انسخ النتيجة</button></div></div>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

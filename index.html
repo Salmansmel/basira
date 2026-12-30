@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بصيرة: رسوم المنهج مسموعة وملموسة</title>
+<meta name="description" content="تطبيق ويب يحوّل الرسوم البيانية والأشكال في المناهج إلى صوت ولمس وتباين عالٍ، ليتعلم الطالب الكفيف باستقلالية.">
+<meta property="og:title" content="بصيرة: رسوم المنهج مسموعة وملموسة">
+<meta property="og:description" content="يحوّل رسوم المناهج إلى صوت ولمس وتباين عالٍ، ليتعلم الطالب الكفيف باستقلالية.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">بصيرة <svg viewBox="0 0 21 32" aria-hidden="true"><g class="hi"><circle cx="5" cy="5" r="4"/><circle cx="5" cy="16" r="4"/></g><g class="lo"><circle cx="16" cy="5" r="4"/><circle cx="16" cy="16" r="4"/><circle cx="5" cy="27" r="4"/><circle cx="16" cy="27" r="4"/></g></svg></a>
+  <nav aria-label="أقسام الصفحة"><a href="#problem">المشكلة</a><a href="#solution">الحل</a><a href="#evidence">الأدلة</a><a href="#road">الخارطة</a><a href="#team">الفريق</a><a href="app.html">الأداة</a></nav>
+  <div data-display></div>
+</div></header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h"><div class="wrap">
+  <div>
+    <h1 id="h">رسوم المنهج، مسموعة وملموسة</h1>
+    <p class="lead">بصيرة يحوّل الرسوم البيانية والأشكال الهندسية إلى صوت ولمس وتباين عالٍ، ليتعلم الطالب الكفيف باستقلالية.</p>
+    <div class="acts"><button class="btn play" id="play" type="button">اسمع الرسم</button><a class="btn on-stage" href="app.html">حوّل رسمك</a></div>
+    <p class="say" id="cap">كلما ارتفع الخط ارتفعت النغمة</p>
+  </div>
+  <div>
+    <div id="hero" class="figbox" role="application" tabindex="0" aria-label="رسم بياني تفاعلي. المسافة للتشغيل، السهمان الأيمن والأيسر للتحرك على المنحنى، الأعلى والأسفل للتنقل بين النقاط البارزة."></div>
+    <div class="picks" role="group" aria-label="اختر رسمًا"><button type="button" data-c="0" aria-pressed="true">خط مستقيم</button><button type="button" data-c="1" aria-pressed="false">قطع مكافئ</button><button type="button" data-c="2" aria-pressed="false">موجة</button></div>
+  </div>
+</div></section>
+
+<section class="sec" id="problem"><div class="wrap split">
+  <div><h2>رسم واحد، وأربع عقبات</h2><p class="intro">في كل درس رياضيات أو علوم رسوم وجداول وأشكال لا تصل إلى من لا يراها.</p></div>
+  <dl class="rows">
+    <div><dt>الطالب</dt><dd>لا يصل إلى الرسم. تبقى الأشكال حبيسة الصفحة دون بديل يستكشفه وحده.</dd></div>
+    <div><dt>الوصف الصوتي</dt><dd>لا يكفي وحده. السرد لا ينقل العلاقات المكانية والتقاطعات والمحاور بدقة.</dd></div>
+    <div><dt>المعلم</dt><dd>يكيّف كل رسم وجدول وخريطة يدويًا قبل الدروس والاختبارات.</dd></div>
+    <div><dt>الاختبار</dt><dd>التكييف غير الدقيق قد يُسقط معطًى أساسيًا، أو يكشف الإجابة، أو يغيّر المهارة المقيسة.</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec" aria-labelledby="n"><div class="wrap split">
+  <h2 id="n">حجم المشكلة في السعودية وخارجها</h2>
+  <dl class="rows">
+    <div><dt class="big"><span class="num">30.8%</span></dt><dd>من ذوي الإعاقة الواحدة في عمر 5 إلى 17 سنة إعاقتهم بصرية، وهي الثانية بعد إعاقة الحركة (<span class="num">35.7%</span>).<br><a class="src" href="#ref1">الهيئة العامة للإحصاء 2023، عبر تقرير الطفولة لمؤسسة الملك خالد</a></dd></div>
+    <div><dt class="big"><span class="num">29%</span></dt><dd>أعلى نسبة إجابات صحيحة حققها 44 طالبًا كفيفًا وضعيف بصر اعتمدوا على الوصف الصوتي للصور الرياضية.<br><a class="src" href="#ref2"><bdi>Emerson &amp; Anderson (2018)</bdi></a></dd></div>
+    <div><dt class="big">نفس الأسئلة</dt><dd>تُلزم لائحة تقويم الطالب باستخدام أسئلة الاختبار نفسها، ويضع المعلم البديل المناسب للخرائط والرسوم والجداول عند تعذر برايل.<br><a class="src" href="#ref3">وزارة التعليم، الإجراءات التنفيذية 2025، م 7-1-5</a></dd></div>
+  </dl>
+</div></section>
+
+<section class="sec" id="solution"><div class="wrap">
+  <h2>الرسم نفسه، بثلاث صيغ</h2>
+  <p class="intro">يُدخل المعلم الرسم مرة واحدة، فيخرج منه ما يسمعه الطالب وما يلمسه وما يراه ضعيف البصر.</p>
+  <ul class="forms">
+    <li><div class="pic p-sound" id="f1"></div><div class="txt"><h3>يُسمع</h3><p>النغمة ترتفع مع المنحنى وتنتقل من الأذن اليسرى إلى اليمنى. رنّة عند كل نقطة بارزة، وصوت خشن تحت محور X.</p></div></li>
+    <li><div class="pic p-touch" id="f2"></div><div class="txt"><h3>يُلمس</h3><p>ملف SVG بمقاس A4 بخطوط سميكة وتسميات برايل عربية، للطباعة البارزة أو الورق المنتفخ.</p></div></li>
+    <li><div class="pic p-see" id="f3"></div><div class="txt"><h3>يُرى بوضوح</h3><p>تكبير حتى أربعة أضعاف، وثلاثة أنماط تباين، وسماكة خط يختارها الطالب.</p></div></li>
+  </ul>
+</div></section>
+
+<section class="sec" id="review"><div class="wrap">
+  <h2>لا تصل نسخة إلى الطالب قبل فحصها</h2>
+  <p class="intro">محرك قواعد ثابتة يقارن الوصف بمعطيات الرسم. ما دام فيه خطأ، يبقى رابط الطالب مغلقًا.</p>
+  <div class="review">
+    <div class="sheet"><p class="q">أوجد طول الضلع أج.</p><p>مثلث رؤوسه أ، ب، ج. طول أب يساوي <span class="num">5</span> سم، وطول بج يساوي <span class="num">8</span> سم، <mark>وطول أج يساوي <span class="num">7</span> سم</mark>.</p></div>
+    <div class="issues"><div class="issue"><b>كشف إجابة</b>الوصف يذكر طول أج، وهو المطلوب في السؤال.</div><div class="issue"><b>معطى ناقص</b>قياس الزاوية ب موجود في الرسم وغير مذكور في الوصف.</div><p><a href="app.html#example=review">افتح هذا المثال وصحّحه بنفسك</a></p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="evidence"><div class="wrap split">
+  <div><h2>الصوت مع اللمس يختصر زمن قراءة الرسم</h2><p class="intro">متوسط زمن حل التمرين بالثواني لدى 20 طالبًا ثانويًا من ذوي الإعاقة البصرية. هذه نتائج منصة مشابهة، وليست قياسًا لبصيرة.</p><p class="src" style="margin-top:1rem"><a href="#ref4"><bdi>Maćkowski &amp; Brzoza (2022)</bdi>، جدول 2</a></p></div>
+  <div class="chart">
+    <div><h3>الدالة الخطية: أسرع بنسبة <span class="num">68%</span></h3><div class="hb"><span>لمسي مع برايل</span><div class="track"><i style="width:55.7%"></i>141</div><span>صوتي لمسي</span><div class="track us"><i style="width:17.8%"></i>45</div></div></div>
+    <div><h3>الدالة التربيعية: أسرع بنسبة <span class="num">61%</span></h3><div class="hb"><span>لمسي مع برايل</span><div class="track"><i style="width:85%"></i>215</div><span>صوتي لمسي</span><div class="track us"><i style="width:33.2%"></i>84</div></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>نكمل الأدوات القائمة، ولا نستبدلها</h2>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="جدول مقارنة الأدوات"><table class="cmp">
+    <thead><tr><th scope="col">الأداة</th><th scope="col">محتوى عربي ومناهج سعودية</th><th scope="col">صوت ولمس وتكبير معًا</th><th scope="col">فحص سلامة الاختبار</th><th scope="col">قياس أداء الطالب</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">قارئات الشاشة (JAWS وNVDA)</th><td>جزئي</td><td>لا</td><td>لا</td><td>لا</td></tr>
+      <tr><th scope="row">وصف الصور (Be My Eyes وSeeing AI)</th><td>جزئي</td><td>لا</td><td>لا</td><td>لا</td></tr>
+      <tr><th scope="row">Desmos</th><td>لا</td><td>جزئي</td><td>لا</td><td>لا</td></tr>
+      <tr><th scope="row">ViewPlus IVEO</th><td>لا</td><td>جزئي</td><td>لا</td><td>لا</td></tr>
+      <tr class="us"><th scope="row">بصيرة</th><td>نعم</td><td>نعم</td><td>نعم</td><td>الزمن وصحة الإجابة، على جهاز الطالب</td></tr>
+    </tbody></table></div>
+  <p class="src" style="margin-top:.8rem">مقارنة نوعية وفق الوصف العام المعلن للمنتجات.</p>
+</div></section>
+
+<section class="sec" id="road"><div class="wrap">
+  <h2>ما يعمل اليوم، وما يليه</h2>
+  <ol class="road">
+    <li class="now"><p class="when">الآن</p><h3>النموذج الأولي</h3><ul><li>دوال وأعمدة ومثلث ومستطيل ودائرة</li><li>منحنى من صورة، بمعايرة يدوية</li><li>صوت ونطق واهتزاز وملف لمسي</li><li>فحص المعلم ورابط الطالب</li></ul></li>
+    <li><p class="when">الخطوة التالية</p><h3>تجربة ميدانية</h3><ul><li>مع برنامج دمج للإعاقة البصرية</li><li>قراءة صفحات المنهج بالذكاء الاصطناعي</li><li>مراجعة الملفات اللمسية مع مختص برايل</li></ul></li>
+    <li><p class="when">التوسع</p><h3>التكامل والانتشار</h3><ul><li>ربط مع منصات التعلم المدرسية</li><li>دعم مباشر لطابعات برايل</li><li>مكتبة مشتركة للرسوم المعتمدة</li></ul></li>
+  </ol>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+  <div><h2>كيف نقيس الأثر</h2><p class="intro">مقارنة قبل الاستخدام وبعده في التجربة الميدانية.</p></div>
+  <dl class="rows">
+    <div><dt>زمن التكييف</dt><dd>متوسط دقائق المعلم لإعداد نسخة ميسّرة من سؤال فيه رسم أو شكل أو جدول.</dd></div>
+    <div><dt>دقة المعطيات</dt><dd>نسبة الأسئلة المكيّفة بلا نقص في المعطيات أو كشف للإجابة أو تغيير للمهارة.</dd></div>
+    <div><dt>الحل باستقلالية</dt><dd>نسبة الأسئلة التي يستكشف الطالب رسمها ويحلها دون قارئ مبصر.</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+  <div><h2>كيف يستمر المشروع</h2></div>
+  <dl class="rows">
+    <div><dt>ماليًا</dt><dd>اشتراك لإدارات التعليم والمدارس ومراكز التربية الخاصة، والتطبيق مجاني للطالب.</dd></div>
+    <div><dt>تعليميًا</dt><dd>كل رسم مكيّف ومعتمد يُعاد استخدامه لبقية الطلاب والمعلمين.</dd></div>
+    <div><dt>اجتماعيًا</dt><dd>دعم التعليم الدامج وفق المادة 24 من اتفاقية حقوق الأشخاص ذوي الإعاقة.</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec" id="team"><div class="wrap split">
+  <div><h2>الفريق</h2><p class="intro">مشروع مشارك في هاكاثون طفولة ثون.</p></div>
+  <dl class="rows team">
+    <div><dt>مسلم العمير</dt><dd>مفكر ريادي. نموذج العمل والشراكات وقياس الأثر.</dd></div>
+    <div><dt>هشام النابلسية</dt><dd>مصمم واجهات. الواجهات عالية التباين وتجربة الاستكشاف الصوتي.</dd></div>
+    <div><dt>محمد الغامدي</dt><dd>مهندس ذكاء اصطناعي. فهم الرسوم ومحرك التحقق.</dd></div>
+    <div><dt>عبدالعزيز العامري</dt><dd>بناء مواقع. تطبيق الويب والصوت التفاعلي والملفات اللمسية.</dd></div>
+    <div><dt>سعود المالكي</dt><dd>محلل بيانات. مؤشرات الأداء والأثر.</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+  <h2>المراجع</h2>
+  <ol class="refs">
+    <li id="ref1">مؤسسة الملك خالد. «الطفولة في المملكة العربية السعودية» (2025)، ص 86 من ملف PDF. <a href="https://www.kkf.org.sa/media/simd3clh/childhood-report25.pdf#page=86">افتح التقرير</a></li>
+    <li id="ref2"><span lang="en">Emerson, R. W., &amp; Anderson, D. L. (2018). Using Description to Convey Mathematics Content in Visual Images to Students who Are Visually Impaired. JVIB, 112(2), 157–168.</span><a href="https://doi.org/10.1177/0145482X1811200204">افتح الدراسة</a></li>
+    <li id="ref3">وزارة التعليم. «الإجراءات التنفيذية للائحة تقويم الطالب في التعليم العام» (2025)، ص 24–25. <a href="https://www.moe.gov.sa/media/uploads/04/043700987567b62dac9866208249661cf86a330c4818ff59d1002f468d59664a.pdf#page=25">افتح اللائحة</a></li>
+    <li id="ref4"><span lang="en">Maćkowski, M., &amp; Brzoza, P. (2022). Accessible Tutoring Platform Using Audio-Tactile Graphics Adapted for Visually Impaired People. Sensors, 22(22), 8753.</span><a href="https://doi.org/10.3390/s22228753">افتح الدراسة</a></li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><span class="logo">بصيرة</span><p>هاكاثون طفولة ثون</p><a class="btn play" href="app.html">حوّل رسمك</a></div></footer>
+<script src="core.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
